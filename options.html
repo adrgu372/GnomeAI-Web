@@ -1,70 +1,133 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <title>WebGnome Settings</title>
-  <style>
-    body {
-      background: #1e1e1e;
-      color: #fff;
-      font-family: 'Segoe UI', sans-serif;
-      padding: 30px;
-      max-width: 500px;
-      margin: 0 auto;
-    }
-    h1 { border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px; color: #4aa8ff; }
-    label { display: block; margin-bottom: 8px; font-weight: bold; margin-top: 15px; }
-    input {
-      width: 100%;
-      padding: 12px;
-      background: #2a2a2a;
-      border: 1px solid #444;
-      color: #fff;
-      border-radius: 6px;
-      box-sizing: border-box; /* Important pentru padding corect */
-    }
-    input:focus { outline: 1px solid #4aa8ff; border-color: #4aa8ff; }
-    button {
-      margin-top: 25px;
-      width: 100%;
-      padding: 12px;
-      background: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: bold;
-      transition: background 0.2s;
-    }
-    button:hover { background: #1d4ed8; }
-    button:active { transform: scale(0.98); }
-    #status {
-      margin-top: 15px;
-      text-align: center;
-      color: #4ade80; /* Verde */
-      height: 20px;
-      font-weight: 500;
-    }
-    .hint { font-size: 12px; color: #888; margin-top: 4px; }
-  </style>
-</head>
-<body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GnomeAI Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page-glow" aria-hidden="true"></div>
+    <main class="settings-layout">
+      <aside class="intro-panel">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+          <span><strong>GnomeAI</strong><small>Browser intelligence</small></span>
+        </div>
 
-  <h1>⚙️ WebGnome Settings</h1>
+        <div class="intro-copy">
+          <p class="eyebrow">Private by design</p>
+          <h1>An assistant that stays close to the page.</h1>
+          <p>
+            Connect the AI provider that fits your workflow. History and
+            preferences remain in your browser.
+          </p>
+        </div>
 
-  <label for="model">Ollama Model</label>
-  <input type="text" id="model" placeholder="ex: granite4:3b">
-  <div class="hint">Asigurați-vă că ați rulat `ollama pull [nume]`</div>
+        <div class="feature-list">
+          <div>
+            <span>01</span>
+            <p><strong>Controlled context</strong>The page is sent only to the provider you configure.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <p><strong>Many providers</strong>Cloud, subscription, and local model backends.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <p><strong>Optional search</strong>Brave Search is used only when enabled.</p>
+          </div>
+        </div>
+      </aside>
 
-  <label for="key">Brave Search API Key</label>
-  <input type="password" id="key" placeholder="Lipiți cheia API aici...">
-  <div class="hint">Obțineți cheia gratuit de pe brave.com/search/api</div>
+      <section class="settings-panel">
+        <header class="settings-header">
+          <div>
+            <p class="eyebrow">Preferences</p>
+            <h2>Settings</h2>
+          </div>
+          <span class="local-pill"><i></i> Provider ready</span>
+        </header>
 
-  <button id="save">Save Settings</button>
-  
-  <div id="status"></div>
+        <form id="settingsForm">
+          <section class="settings-card">
+            <div class="card-heading">
+              <span class="card-icon">AI</span>
+              <div><h3>AI provider</h3><p>Choose a model backend and credentials</p></div>
+            </div>
 
-  <script src="options.js"></script>
-</body>
+            <label for="providerSelect">Provider</label>
+            <select id="providerSelect"></select>
+
+            <label for="providerUrl">API base URL</label>
+            <input id="providerUrl" type="url" placeholder="https://api.openai.com/v1" required />
+            <p class="hint" id="providerHint"></p>
+
+            <label for="providerApiKey">Provider API key</label>
+            <div class="key-field">
+              <input id="providerApiKey" type="password" placeholder="Provider API key" autocomplete="off" />
+              <button id="toggleProviderKey" type="button">Show</button>
+            </div>
+
+            <div class="label-row">
+              <label for="model">Model</label>
+              <button class="text-button" id="refreshModels" type="button">Load models</button>
+            </div>
+            <select id="modelSelect">
+              <option value="">Select a model</option>
+            </select>
+            <input id="model" type="text" placeholder="or enter a model ID" required />
+          </section>
+
+          <section class="settings-card">
+            <div class="card-heading">
+              <span class="card-icon">WEB</span>
+              <div><h3>Web search</h3><p>Optional Brave Search integration</p></div>
+            </div>
+
+            <label for="braveKey">Brave Search API key</label>
+            <div class="key-field">
+              <input id="braveKey" type="password" placeholder="X-Subscription-Token" autocomplete="off" />
+              <button id="toggleKey" type="button">Show</button>
+            </div>
+            <p class="hint">
+              The key is stored persistently by the extension. Queries are sent
+              directly to Brave only when the Web option is enabled.
+            </p>
+            <div class="brave-actions">
+              <span>The test uses the key entered above.</span>
+              <button class="text-button" id="testBrave" type="button">Test key</button>
+            </div>
+          </section>
+
+          <section class="settings-card compact">
+            <div class="card-heading">
+              <span class="card-icon">UI</span>
+              <div><h3>Appearance</h3><p>Sidebar theme</p></div>
+            </div>
+
+            <label for="theme">Theme</label>
+            <select id="theme">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </section>
+
+          <footer class="form-actions">
+            <button class="secondary-button" id="testConnection" type="button">Test connection</button>
+            <button class="primary-button" type="submit">Save settings</button>
+          </footer>
+        </form>
+
+        <p class="privacy-note">
+          GnomeAI does not run its own conversation server. History and settings
+          are stored in <code>chrome.storage</code>.
+        </p>
+      </section>
+    </main>
+
+    <div class="toast" id="status" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="options.js"></script>
+  </body>
 </html>

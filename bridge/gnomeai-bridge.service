@@ -1,0 +1,20 @@
+[Unit]
+Description=GnomeAI Qwen Code bridge
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/gulas/GnomeAI-Web
+Environment=HOME=/home/gulas
+Environment=PATH=/home/gulas/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/local/bin/node /home/gulas/GnomeAI-Web/bridge/server.mjs
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=no
+ReadWritePaths=/home/gulas /tmp
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GnomeAI</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h10" />
+      </symbol>
+      <symbol id="icon-panel-left" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M9 4v16M13 9l-3 3 3 3" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24">
+        <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.1A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.1A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.1A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.17.37.38.7.6 1 .3.3.68.43 1.1.4h.1v4h-.1a1.7 1.7 0 0 0-1.7.6Z" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-4-4" />
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="11" height="11" rx="2" />
+        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="icon-send" viewBox="0 0 24 24">
+        <path d="m4 12 16-8-6.5 16-2.3-6.1L4 12Z" />
+        <path d="m11.2 13.9 4.2-4.2" />
+      </symbol>
+      <symbol id="icon-stop" viewBox="0 0 24 24">
+        <rect x="7" y="7" width="10" height="10" rx="2" />
+      </symbol>
+      <symbol id="icon-paperclip" viewBox="0 0 24 24">
+        <path d="m20 11-7.7 7.7a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-7.6 7.6a2 2 0 0 1-2.8-2.8l6.9-6.9" />
+      </symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+      </symbol>
+      <symbol id="icon-file" viewBox="0 0 24 24">
+        <path d="M6 3h8l4 4v14H6V3Z" />
+        <path d="M14 3v5h5M9 13h6M9 17h5" />
+      </symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path d="m12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1-4.1-1.4 4.1-1.4L12 3Z" />
+        <path d="m19 14 .7 2.3L22 17l-2.3.7L19 20l-.7-2.3L16 17l2.3-.7L19 14ZM5 14l.6 1.4L7 16l-1.4.6L5 18l-.6-1.4L3 16l1.4-.6L5 14Z" />
+      </symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14M14 7l5 5-5 5" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" />
+      </symbol>
+      <symbol id="icon-tabs" viewBox="0 0 24 24">
+        <rect x="3" y="6" width="18" height="14" rx="2" />
+        <path d="M3 10h18M7 6V3M17 6V3" />
+      </symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+        <path d="m7 9 5 5 5-5" />
+      </symbol>
+      <symbol id="icon-key" viewBox="0 0 24 24">
+        <circle cx="8" cy="15" r="4" />
+        <path d="m11 12 9-9M17 6l2 2M14 9l2 2" />
+      </symbol>
+      <symbol id="icon-server" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="6" rx="2" />
+        <rect x="3" y="14" width="18" height="6" rx="2" />
+        <path d="M7 7h.01M7 17h.01" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell" id="appShell">
+      <header class="topbar">
+          <button class="icon-button" id="historyButton" type="button" aria-label="Open history">
+          <svg class="icon"><use href="#icon-panel-left"></use></svg>
+        </button>
+
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-orbit"></span>
+            <span class="brand-core"></span>
+          </span>
+          <span class="brand-text">
+            <strong>GnomeAI</strong>
+            <span id="brandSubtitle">Qwen subscription</span>
+          </span>
+        </div>
+
+        <div class="tab-picker-wrap" id="tabPickerWrap">
+          <button
+            class="tab-picker-button"
+            id="tabPickerButton"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="tabPickerPopover"
+          >
+            <svg class="icon tab-picker-icon"><use href="#icon-tabs"></use></svg>
+            <span class="tab-picker-copy">
+              <span class="tab-picker-label">Working tab</span>
+              <span class="tab-picker-title" id="tabPickerTitle">Detecting...</span>
+            </span>
+            <svg class="icon tab-picker-chevron"><use href="#icon-chevron-down"></use></svg>
+          </button>
+
+          <div class="tab-picker-popover" id="tabPickerPopover" hidden>
+            <div class="tab-picker-head">
+              <span>Open tabs</span>
+              <button id="refreshTabsButton" type="button" aria-label="Refresh open tabs">
+                <svg class="icon"><use href="#icon-refresh"></use></svg>
+              </button>
+            </div>
+            <div class="tab-picker-list" id="tabPickerList" role="listbox" aria-label="Open tabs"></div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="model-badge" id="modelBadge" title="Modelul activ"></span>
+          <button class="icon-button" id="newChatButton" type="button" aria-label="New chat">
+            <svg class="icon"><use href="#icon-plus"></use></svg>
+          </button>
+          <button class="icon-button" id="settingsButton" type="button" aria-label="Settings">
+            <svg class="icon"><use href="#icon-menu"></use></svg>
+          </button>
+          <button class="icon-button" id="overlayCloseButton" type="button" aria-label="Close GnomeAI" hidden>
+            <svg class="icon"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-strip" id="pageStrip">
+        <span class="page-status-dot"></span>
+        <span class="page-strip-label">Active page</span>
+        <span class="page-strip-title" id="activePageTitle">Detecting...</span>
+        <button
+          class="context-switch is-on"
+          id="contextToggle"
+          type="button"
+          aria-pressed="true"
+          title="Include the active page in the response"
+        >
+          <svg class="icon"><use href="#icon-file"></use></svg>
+          <span>Use page</span>
+        </button>
+      </div>
+
+      <main class="main-scroll" id="mainScroll">
+        <section class="welcome" id="welcome">
+          <div class="welcome-glow" aria-hidden="true"></div>
+          <div class="welcome-mark" aria-hidden="true">
+            <span class="welcome-orbit welcome-orbit-one"></span>
+            <span class="welcome-orbit welcome-orbit-two"></span>
+            <span class="welcome-core"></span>
+          </div>
+          <p class="eyebrow">Assistant for the page in front of you</p>
+          <h1>Less searching.<br />More clarity.</h1>
+          <p class="welcome-copy">
+            Summarize, explain, rewrite, or research without leaving the page.
+          </p>
+
+          <div class="suggestion-grid">
+            <button class="suggestion-card" type="button" data-suggestion="Summarize this page in key points.">
+              <span class="suggestion-icon"><svg class="icon"><use href="#icon-file"></use></svg></span>
+              <span><strong>Summarize page</strong><small>The essential ideas without the noise</small></span>
+              <svg class="icon suggestion-arrow"><use href="#icon-arrow-right"></use></svg>
+            </button>
+            <button class="suggestion-card" type="button" data-suggestion="Explain the main content of this page in simple terms.">
+              <span class="suggestion-icon"><svg class="icon"><use href="#icon-sparkles"></use></svg></span>
+              <span><strong>Explain simply</strong><small>Clear, direct, and easy to follow</small></span>
+              <svg class="icon suggestion-arrow"><use href="#icon-arrow-right"></use></svg>
+            </button>
+            <button class="suggestion-card" type="button" data-suggestion="Compare the important opinions and arguments on this page.">
+              <span class="suggestion-icon"><svg class="icon"><use href="#icon-globe"></use></svg></span>
+              <span><strong>Compare ideas</strong><small>Arguments, differences, and conclusions</small></span>
+              <svg class="icon suggestion-arrow"><use href="#icon-arrow-right"></use></svg>
+            </button>
+            <button class="suggestion-card" type="button" data-suggestion="Turn this content into a practical action plan.">
+              <span class="suggestion-icon"><svg class="icon"><use href="#icon-check"></use></svg></span>
+              <span><strong>Make a plan</strong><small>Concrete next steps</small></span>
+              <svg class="icon suggestion-arrow"><use href="#icon-arrow-right"></use></svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="thread" id="thread" aria-live="polite" hidden></section>
+      </main>
+
+      <footer class="composer-shell">
+        <div class="notice" id="notice" role="status" hidden></div>
+        <div class="attachment-chip" id="attachmentChip" hidden>
+          <svg class="icon"><use href="#icon-file"></use></svg>
+          <span id="attachmentName"></span>
+          <button id="removeAttachment" type="button" aria-label="Remove file">
+            <svg class="icon"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+        <button
+          class="composer-context"
+          id="composerContextButton"
+          type="button"
+          aria-pressed="true"
+          title="Include the active page in the response"
+        >
+          <span class="composer-context-mark" aria-hidden="true">
+            <span></span>
+          </span>
+          <span id="composerContextTitle">Active page</span>
+        </button>
+        <div class="composer" id="composer">
+          <textarea
+            id="promptInput"
+            rows="1"
+            placeholder="Ask anything about this page..."
+            aria-label="Message GnomeAI"
+          ></textarea>
+          <div class="composer-toolbar">
+            <div class="composer-tools">
+              <button class="tool-button" id="attachButton" type="button" title="Attach a text file">
+                <svg class="icon"><use href="#icon-paperclip"></use></svg>
+              </button>
+              <button
+                class="tool-button tool-toggle"
+                id="webToggle"
+                type="button"
+                aria-pressed="false"
+                title="Search the web"
+              >
+                <svg class="icon"><use href="#icon-globe"></use></svg>
+                <span>Web</span>
+              </button>
+              <input id="fileInput" type="file" accept=".txt,.md,.csv,.json,.html,.css,.js,.ts,.xml,.yaml,.yml" hidden />
+            </div>
+            <div class="send-cluster">
+              <span class="shortcut-hint">Enter to send</span>
+              <button class="send-button" id="sendButton" type="button" aria-label="Send message">
+                <svg class="icon"><use href="#icon-send"></use></svg>
+              </button>
+              <button class="send-button stop-button" id="stopButton" type="button" aria-label="Stop response" hidden>
+                <svg class="icon"><use href="#icon-stop"></use></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="composer-status">
+          <span id="statusText">Ready</span>
+          <span class="status-separator"></span>
+          <span id="statusPrivacy">Browser context stays under your control</span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="history-scrim" id="historyScrim" hidden></div>
+    <aside class="history-drawer" id="historyDrawer" aria-label="Conversation history" aria-hidden="true">
+      <div class="drawer-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-orbit"></span>
+            <span class="brand-core"></span>
+          </span>
+          <span class="brand-text"><strong>History</strong><span>Your conversations</span></span>
+        </div>
+        <button class="icon-button" id="closeHistoryButton" type="button" aria-label="Close history">
+          <svg class="icon"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+
+      <button class="new-chat-wide" id="drawerNewChat" type="button">
+        <svg class="icon"><use href="#icon-plus"></use></svg>
+        New chat
+      </button>
+
+      <label class="search-field" for="historySearch">
+        <svg class="icon"><use href="#icon-search"></use></svg>
+        <input id="historySearch" type="search" placeholder="Search conversations" autocomplete="off" />
+      </label>
+
+      <div class="history-list" id="historyList"></div>
+
+      <div class="drawer-footer">
+        <span class="local-indicator"><span></span> Private by default</span>
+        <button class="text-button" id="openOptionsButton" type="button">Advanced settings</button>
+      </div>
+    </aside>
+
+    <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+      <form class="settings-card" id="settingsForm">
+        <div class="settings-heading">
+          <div>
+            <p class="eyebrow">Connection & privacy</p>
+            <h2 id="settingsTitle">GnomeAI Settings</h2>
+          </div>
+          <button class="icon-button" id="closeSettingsButton" type="button" aria-label="Close settings">
+            <svg class="icon"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+
+        <section class="settings-section">
+          <div class="settings-section-title">
+            <span class="settings-section-icon"><svg class="icon"><use href="#icon-server"></use></svg></span>
+            <div><strong>AI provider</strong><small>Choose the model backend and credentials</small></div>
+          </div>
+          <label class="field-label" for="providerSelect">Provider</label>
+          <div class="select-wrap">
+            <select class="field-input" id="providerSelect"></select>
+            <svg class="icon"><use href="#icon-chevron-down"></use></svg>
+          </div>
+          <label class="field-label" for="providerUrl">API base URL</label>
+          <input class="field-input" id="providerUrl" type="url" placeholder="https://api.openai.com/v1" />
+          <label class="field-label" for="providerApiKey">API key</label>
+          <div class="secret-input">
+            <input class="field-input" id="providerApiKey" type="password" placeholder="Provider API key" autocomplete="off" />
+            <button class="text-button" id="toggleProviderKeyButton" type="button">Show</button>
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="modelInput">Model</label>
+            <button class="text-button" id="refreshModelsButton" type="button">
+              <svg class="icon"><use href="#icon-refresh"></use></svg>
+              Refresh
+            </button>
+          </div>
+          <div class="select-wrap">
+            <select class="field-input" id="modelSelect"></select>
+            <svg class="icon"><use href="#icon-chevron-down"></use></svg>
+          </div>
+          <input class="field-input model-custom" id="modelInput" type="text" placeholder="or enter a model ID" />
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-section-title">
+            <span class="settings-section-icon"><svg class="icon"><use href="#icon-globe"></use></svg></span>
+            <div><strong>Web search</strong><small>Optional Brave Search integration</small></div>
+          </div>
+          <label class="field-label" for="braveKey">Brave Search API key</label>
+          <div class="secret-input">
+            <input class="field-input" id="braveKey" type="password" placeholder="Brave Search API key" autocomplete="off" />
+            <button class="text-button" id="toggleKeyButton" type="button">Show</button>
+          </div>
+          <div class="brave-test-row">
+            <span>Verify the key before saving.</span>
+            <button class="text-button" id="testBraveButton" type="button">Test key</button>
+          </div>
+          <p class="field-hint">
+            The key is stored persistently by the extension. Enable the Web
+            button in the composer to use it.
+          </p>
+        </section>
+
+        <section class="settings-section compact-section">
+          <div class="settings-section-title">
+            <span class="settings-section-icon"><svg class="icon"><use href="#icon-sparkles"></use></svg></span>
+            <div><strong>Appearance</strong><small>Choose the sidebar theme</small></div>
+          </div>
+          <div class="segmented-control" id="themeControl" role="group" aria-label="Theme">
+            <button type="button" data-theme-value="system">Auto</button>
+            <button type="button" data-theme-value="light">Light</button>
+            <button type="button" data-theme-value="dark">Dark</button>
+          </div>
+        </section>
+
+        <div class="settings-actions">
+          <button class="secondary-button" id="testProviderButton" type="button">Test connection</button>
+          <button class="primary-button" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>
